@@ -177,7 +177,7 @@ export const AIPanel: React.FC = () => {
       </AnimatePresence>
 
       {/* Analysis tabs */}
-      <div className="flex items-center border-b border-[#1a1d2a] bg-[#0f1117] flex-shrink-0 px-2">
+      <div className="ide-panel-tabs flex items-center border-b border-[#1a1d2a] bg-[#0f1117] flex-shrink-0 px-2">
         {TABS.map(tab => (
           <button key={tab.id} onClick={() => { setActiveAITab(tab.id); setResult(null) }}
             className={`tab flex items-center gap-1.5 ${activeAITab === tab.id ? 'tab-active' : ''}`}>
