@@ -87,7 +87,8 @@ function defaultSampleForLang(lang: Language): { key: string; code: string } | n
   return null
 }
 
-export const TopBar: React.FC = () => {
+type TopBarProps={onShowVisualization?:()=>void;onShowPractice?:()=>void}
+export const TopBar: React.FC<TopBarProps> = ({onShowVisualization,onShowPractice}) => {
   const {
     language, setLanguage, code, setCode, setFileName,
     executionStatus, setExecutionStatus,
@@ -137,6 +138,7 @@ export const TopBar: React.FC = () => {
     setIsRunning(true)
     setExecutionStatus('running')
     if (!isLiveUpdate) {
+      onShowVisualization?.()
       useIDEStore.getState().setActiveVizTab('dsa')
     }
     addOutput(isLiveUpdate ? 'Updating live execution...' : 'Starting visualization...')
@@ -266,7 +268,7 @@ export const TopBar: React.FC = () => {
   const nonBrowser = !curLang.canBrowser && !hasExecutionService
 
   return (
-    <header className="h-12 bg-bg-secondary border-b border-border-subtle flex items-center gap-2 px-3 flex-shrink-0 relative z-[100] select-none">
+    <header className="ide-topbar h-12 bg-bg-secondary border-b border-border-subtle flex items-center gap-2 px-3 flex-shrink-0 relative z-[100] select-none">
 
       {/* Logo */}
       <div className="flex items-center gap-2 mr-1 flex-shrink-0">
@@ -293,7 +295,7 @@ export const TopBar: React.FC = () => {
         <AnimatePresence>
           {showLangPicker && (
             <motion.div initial={{ opacity: 0, y: -4, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, scale: 0.97 }} transition={{ duration: 0.12 }}
-              className="absolute top-full left-0 mt-1 bg-bg-panel border border-border-subtle rounded-xl shadow-2xl z-[9999] p-1.5 min-w-[200px]">
+              className="ide-language-menu absolute top-full left-0 mt-1 bg-bg-panel border border-border-subtle rounded-xl shadow-2xl z-[9999] p-1.5 min-w-[200px]">
               <div className="text-[9px] font-mono text-gray-600 uppercase tracking-wider px-2 py-1 mb-0.5">Select Language</div>
               {LANGS.map(lang => (
                 <button key={lang.value}
@@ -327,7 +329,7 @@ export const TopBar: React.FC = () => {
       {/* LeetCode Picker */}
       <div className="flex-shrink-0">
         <button
-          onClick={() => { setShowLeetCodePanel(!showLeetCodePanel); setShowExamples(false); setShowLangPicker(false); }}
+          onClick={() => { setShowLeetCodePanel(!showLeetCodePanel); if(!showLeetCodePanel)onShowPractice?.(); setShowExamples(false); setShowLangPicker(false); }}
           className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border transition-all text-xs ${showLeetCodePanel ? 'bg-bg-hover border-cyan-500/50 text-white' : 'bg-bg-tertiary border-border-subtle hover:border-border-bright text-gray-400 hover:text-white'}`}
         >
           <BookOpen size={11} className={showLeetCodePanel ? 'text-cyan-400' : ''} />
@@ -349,7 +351,7 @@ export const TopBar: React.FC = () => {
         <AnimatePresence>
           {showExamples && (
             <motion.div initial={{ opacity: 0, y: -4, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, scale: 0.97 }} transition={{ duration: 0.12 }}
-              className="absolute top-full left-0 mt-1 bg-bg-panel border border-border-subtle rounded-xl shadow-2xl z-[9999] w-[440px] overflow-hidden">
+              className="ide-examples-menu absolute top-full left-0 mt-1 bg-bg-panel border border-border-subtle rounded-xl shadow-2xl z-[9999] w-[440px] overflow-hidden">
 
               {/* Category tabs — scrollable */}
               <div className="flex border-b border-border-subtle overflow-x-auto" style={{ scrollbarWidth: 'none' }}>

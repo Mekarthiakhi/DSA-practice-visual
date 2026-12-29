@@ -55,7 +55,7 @@ export const VisualizationPanel: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center border-b border-[#1a1d2a] bg-[#0f1117] flex-shrink-0 px-2 gap-0">
+      <div className="ide-panel-tabs flex items-center border-b border-[#1a1d2a] bg-[#0f1117] flex-shrink-0 px-2 gap-0">
         {TABS.map(tab => (
           <button key={tab.id} onClick={() => setActiveVizTab(tab.id)}
             className={`tab flex items-center gap-1.5 ${activeVizTab === tab.id ? 'tab-active' : ''}`}>
